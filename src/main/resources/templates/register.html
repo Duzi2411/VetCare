@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="bg" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Регистрация - VetCare</title>
+</head>
+<body>
+
+<h1>VetCare</h1>
+<h2>Създаване на профил</h2>
+
+<form th:action="@{/register}" method="post">
+
+    <div>
+        <label for="firstName">Име:</label>
+        <input type="text" id="firstName" name="firstName" required maxlength="50">
+    </div>
+
+    <div>
+        <label for="lastName">Фамилия:</label>
+        <input type="text" id="lastName" name="lastName" required maxlength="50">
+    </div>
+
+    <div>
+        <label for="email">Имейл:</label>
+        <input type="email" id="email" name="email" required>
+    </div>
+
+    <div>
+        <label for="password">Парола:</label>
+        <input type="password" id="password" name="password" required minlength="8">
+    </div>
+
+    <button type="submit">Регистрация</button>
+
+</form>
+
+<p th:if="${error}" th:text="${error}"></p>
+
+<p>
+    Вече имаш профил?
+    <a th:href="@{/login}">Влез тук</a>
+</p>
+
+<a th:href="@{/}">Начало</a>
+
+</body>
+</html>

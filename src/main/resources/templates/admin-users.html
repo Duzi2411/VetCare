@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="bg" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Потребители - VetCare</title>
+</head>
+<body>
+
+<h1>Управление на потребители</h1>
+
+<table border="1">
+    <thead>
+    <tr>
+        <th>Име</th>
+        <th>Фамилия</th>
+        <th>Имейл</th>
+        <th>Роля</th>
+        <th>Промяна на роля</th>
+    </tr>
+    </thead>
+
+    <tbody>
+    <tr th:each="user : ${users}">
+        <td th:text="${user.firstName}"></td>
+        <td th:text="${user.lastName}"></td>
+        <td th:text="${user.email}"></td>
+        <td th:text="${user.role}"></td>
+
+        <td>
+            <form th:action="@{/admin/users/{id}/role(id=${user.id})}"
+                  method="post">
+
+                <select name="role">
+                    <option th:each="role : ${roles}"
+                            th:value="${role}"
+                            th:text="${role}"
+                            th:selected="${role == user.role}">
+                    </option>
+                </select>
+
+                <button type="submit">Запази</button>
+            </form>
+        </td>
+    </tr>
+    </tbody>
+</table>
+
+<br>
+<a th:href="@{/admin}">Административен панел</a>
+
+</body>
+</html>

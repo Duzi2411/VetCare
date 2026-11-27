@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="bg" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Добавяне на медицински запис - VetCare</title>
+</head>
+<body>
+
+<header>
+    <h1>VetCare</h1>
+    <h2>Добавяне на медицински запис</h2>
+</header>
+
+<main>
+
+    <form th:action="@{/medical-records/add}"
+          th:object="${record}"
+          method="post">
+
+        <input type="hidden" th:field="*{petId}">
+
+        <div>
+            <label for="diagnosis">Диагноза:</label>
+            <textarea id="diagnosis"
+                      th:field="*{diagnosis}"
+                      maxlength="1000"
+                      required></textarea>
+
+            <p th:if="${#fields.hasErrors('diagnosis')}"
+               th:errors="*{diagnosis}"></p>
+        </div>
+
+        <div>
+            <label for="treatment">Лечение:</label>
+            <textarea id="treatment"
+                      th:field="*{treatment}"
+                      maxlength="1000"></textarea>
+
+            <p th:if="${#fields.hasErrors('treatment')}"
+               th:errors="*{treatment}"></p>
+        </div>
+
+        <div>
+            <label for="visitDate">Дата на посещение:</label>
+            <input type="date"
+                   id="visitDate"
+                   th:field="*{visitDate}"
+                   required>
+
+            <p th:if="${#fields.hasErrors('visitDate')}"
+               th:errors="*{visitDate}"></p>
+        </div>
+
+        <div th:if="${#fields.hasErrors('*')}"
+             th:errors="*{*}"></div>
+
+        <button type="submit">Запази медицинския запис</button>
+
+    </form>
+
+    <br>
+    <a th:href="@{/pets}">Моите любимци</a>
+    <br><br>
+    <a th:href="@{/}">Начало</a>
+
+</main>
+
+</body>
+</html>

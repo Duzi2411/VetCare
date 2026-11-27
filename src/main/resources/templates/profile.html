@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="bg" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Моят профил - VetCare</title>
+</head>
+<body>
+
+<header>
+    <h1>VetCare</h1>
+    <h2>Моят профил</h2>
+</header>
+
+<main>
+
+    <p th:if="${param.updated}">
+        Профилът е обновен успешно!
+    </p>
+
+    <p th:if="${param.passwordChanged}">
+        Паролата е сменена успешно!
+    </p>
+
+    <p th:if="${error}" th:text="${error}"></p>
+
+    <section>
+        <h3>Редактиране на лични данни</h3>
+
+        <form th:action="@{/profile}" th:object="${profile}" method="post">
+
+            <div>
+                <label for="firstName">Име:</label>
+                <input type="text" id="firstName"
+                       th:field="*{firstName}" required maxlength="50">
+                <p th:if="${#fields.hasErrors('firstName')}"
+                   th:errors="*{firstName}"></p>
+            </div>
+
+            <div>
+                <label for="lastName">Фамилия:</label>
+                <input type="text" id="lastName"
+                       th:field="*{lastName}" required maxlength="50">
+                <p th:if="${#fields.hasErrors('lastName')}"
+                   th:errors="*{lastName}"></p>
+            </div>
+
+            <div>
+                <label for="email">Имейл:</label>
+                <input type="email" id="email"
+                       th:field="*{email}" required>
+                <p th:if="${#fields.hasErrors('email')}"
+                   th:errors="*{email}"></p>
+            </div>
+
+            <button type="submit">Запази промените</button>
+
+        </form>
+    </section>
+
+    <hr>
+
+    <section>
+        <h3>Смяна на парола</h3>
+
+        <p th:if="${passwordError}" th:text="${passwordError}"></p>
+
+        <form th:action="@{/profile/change-password}"
+              th:object="${changePassword}" method="post">
+
+            <div>
+                <label for="oldPassword">Стара парола:</label>
+                <input type="password" id="oldPassword"
+                       th:field="*{oldPassword}" required>
+                <p th:if="${#fields.hasErrors('oldPassword')}"
+                   th:errors="*{oldPassword}"></p>
+            </div>
+
+            <div>
+                <label for="newPassword">Нова парола:</label>
+                <input type="password" id="newPassword"
+                       th:field="*{newPassword}" required minlength="8">
+                <p th:if="${#fields.hasErrors('newPassword')}"
+                   th:errors="*{newPassword}"></p>
+            </div>
+
+            <div>
+                <label for="confirmPassword">Потвърди новата парола:</label>
+                <input type="password" id="confirmPassword"
+                       th:field="*{confirmPassword}" required>
+                <p th:if="${#fields.hasErrors('confirmPassword')}"
+                   th:errors="*{confirmPassword}"></p>
+            </div>
+
+            <button type="submit">Смени паролата</button>
+
+        </form>
+    </section>
+
+    <hr>
+
+    <a th:href="@{/}">Начало</a>
+
+</main>
+
+</body>
+</html>

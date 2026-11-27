@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="bg" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Медицинска история - VetCare</title>
+</head>
+<body>
+
+<header>
+    <h1>VetCare</h1>
+    <h2>Медицинска история</h2>
+</header>
+
+<main>
+
+    <p th:if="${records == null or records.isEmpty()}">
+        Няма налични медицински записи за този любимец.
+    </p>
+
+    <table th:if="${records != null and !records.isEmpty()}">
+        <thead>
+        <tr>
+            <th>Диагноза</th>
+            <th>Лечение</th>
+            <th>Дата на посещение</th>
+        </tr>
+        </thead>
+
+        <tbody>
+        <tr th:each="record : ${records}">
+            <td th:text="${record.diagnosis}"></td>
+            <td th:text="${record.treatment}"></td>
+            <td th:text="${#temporals.format(record.visitDate, 'dd.MM.yyyy')}"></td>
+        </tr>
+        </tbody>
+    </table>
+
+    <br>
+    <a th:href="@{/pets}">Моите любимци</a>
+    <br><br>
+    <a th:href="@{/}">Начало</a>
+
+</main>
+
+</body>
+</html>

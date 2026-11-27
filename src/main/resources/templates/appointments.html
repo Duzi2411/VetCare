@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="bg" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Моите часове - VetCare</title>
+</head>
+<body>
+
+<header>
+    <h1>VetCare</h1>
+    <h2>Моите ветеринарни часове</h2>
+</header>
+
+<main>
+
+    <a th:href="@{/appointments/add}">Запази нов час</a>
+
+    <p th:if="${appointments == null or appointments.isEmpty()}">
+        Все още нямате записани часове.
+    </p>
+
+    <table th:if="${appointments != null and !appointments.isEmpty()}">
+        <thead>
+        <tr>
+            <th>Домашен любимец</th>
+            <th>Дата и час</th>
+            <th>Описание</th>
+            <th>Статус</th>
+            <th>Действия</th>
+        </tr>
+        </thead>
+
+        <tbody>
+        <tr th:each="appointment : ${appointments}">
+            <td th:text="${appointment.pet.name}"></td>
+            <td th:text="${#temporals.format(appointment.appointmentDate, 'dd.MM.yyyy HH:mm')}"></td>
+            <td th:text="${appointment.description}"></td>
+            <td th:text="${appointment.status}"></td>
+            <td>
+                <form th:if="${appointment.status.name() != 'CANCELLED' and appointment.status.name() != 'COMPLETED'}"
+                      th:action="@{/appointments/{id}/cancel(id=${appointment.id})}"
+                      method="post">
+                    <button type="submit">Отмени часа</button>
+                </form>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+
+    <br>
+    <a th:href="@{/}">Начало</a>
+
+</main>
+
+</body>
+</html>

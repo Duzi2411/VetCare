@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="bg" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Моите любимци - VetCare</title>
+</head>
+<body>
+
+<header>
+    <h1>VetCare</h1>
+    <h2>Моите домашни любимци</h2>
+</header>
+
+<main>
+    <a th:href="@{/pets/add}">Добави домашен любимец</a>
+
+    <p th:if="${pets == null or pets.isEmpty()}">
+        Все още нямате регистрирани домашни любимци.
+    </p>
+
+    <table th:if="${pets != null and !pets.isEmpty()}">
+        <thead>
+        <tr>
+            <th>Име</th>
+            <th>Вид</th>
+            <th>Порода</th>
+            <th>Възраст</th>
+            <th>Действия</th>
+        </tr>
+        </thead>
+
+        <tbody>
+        <tr th:each="pet : ${pets}">
+            <td th:text="${pet.name}"></td>
+            <td th:text="${pet.species}"></td>
+            <td th:text="${pet.breed}"></td>
+            <td th:text="${pet.age}"></td>
+            <td>
+                <a th:href="@{/medical-records/pet/{petId}(petId=${pet.id})}">
+                    Медицинска история
+                </a>
+
+                <a th:href="@{/medical-records/add/{petId}(petId=${pet.id})}">
+                    Добави медицински запис
+                </a>
+
+                <form th:action="@{/pets/{id}/delete(id=${pet.id})}" method="post">
+                    <button type="submit">Изтрий</button>
+                </form>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+
+    <br>
+    <a th:href="@{/}">Начало</a>
+</main>
+
+</body>
+</html>

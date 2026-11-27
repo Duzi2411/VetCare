@@ -1,0 +1,45 @@
+
+<!DOCTYPE html>
+<html lang="bg" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VetCare - Ветеринарна клиника</title>
+</head>
+<body>
+
+<header>
+    <h1>VetCare</h1>
+    <p>Грижа и любов за вашите домашни любимци!</p>
+</header>
+
+<main>
+    <h2>Добре дошли във VetCare!</h2>
+
+    <p>
+        VetCare е система за управление на ветеринарна клиника,
+        чрез която можете да се грижите по-лесно за здравето на своите любимци.
+    </p>
+
+    <h3>Какво можете да правите?</h3>
+
+    <ul>
+        <li>Да регистрирате своите домашни любимци.</li>
+        <li>Да запазвате часове за преглед.</li>
+        <li>Да следите медицинската история на любимците си.</li>
+        <li>Да управлявате своите ветеринарни посещения.</li>
+    </ul>
+
+    <div>
+        <a th:href="@{/login}">Вход</a>
+        <br><br>
+        <a th:href="@{/register}">Регистрация</a>
+    </div>
+</main>
+
+<footer>
+    <p>&copy; 2026 VetCare. Всички права запазени.</p>
+</footer>
+
+</body>
+</html>

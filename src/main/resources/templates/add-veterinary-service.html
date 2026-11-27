@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="bg" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Добавяне на услуга</title>
+</head>
+<body>
+
+<h1>Добавяне на ветеринарна услуга</h1>
+
+<form th:action="@{/admin/services/add}"
+      th:object="${service}"
+      method="post">
+
+    <label>Име:</label>
+    <input type="text" th:field="*{name}" required>
+    <p th:errors="*{name}"></p>
+
+    <label>Описание:</label>
+    <textarea th:field="*{description}"></textarea>
+    <p th:errors="*{description}"></p>
+
+    <label>Цена:</label>
+    <input type="number" step="0.01" min="0.01"
+           th:field="*{price}" required>
+    <p th:errors="*{price}"></p>
+
+    <label>Продължителност в минути:</label>
+    <input type="number" min="1"
+           th:field="*{durationMinutes}" required>
+    <p th:errors="*{durationMinutes}"></p>
+
+    <label>
+        <input type="checkbox" th:field="*{active}">
+        Активна услуга
+    </label>
+
+    <button type="submit">Запази</button>
+</form>
+
+<a th:href="@{/admin/services}">Назад</a>
+
+</body>
+</html>

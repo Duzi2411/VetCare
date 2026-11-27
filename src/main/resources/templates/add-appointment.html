@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="bg" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Запазване на час - VetCare</title>
+</head>
+<body>
+
+<header>
+    <h1>VetCare</h1>
+    <h2>Запазване на ветеринарен час</h2>
+</header>
+
+<main>
+
+    <form th:action="@{/appointments/add}" th:object="${appointment}" method="post">
+
+        <div>
+            <label for="petId">Домашен любимец:</label>
+            <select id="petId" th:field="*{petId}" required>
+                <option value="">Избери любимец</option>
+                <option th:each="pet : ${pets}"
+                        th:value="${pet.id}"
+                        th:text="${pet.name}">
+                </option>
+            </select>
+        </div>
+
+        <div>
+            <label for="appointmentDate">Дата и час:</label>
+            <input type="datetime-local"
+                   id="appointmentDate"
+                   th:field="*{appointmentDate}"
+                   required>
+        </div>
+
+        <div>
+            <label for="description">Причина за посещението:</label>
+            <textarea id="description"
+                      th:field="*{description}"
+                      maxlength="500"
+                      required></textarea>
+        </div>
+
+        <button type="submit">Запази час</button>
+
+    </form>
+
+    <br>
+    <a th:href="@{/appointments}">Моите часове</a>
+    <br><br>
+    <a th:href="@{/}">Начало</a>
+
+</main>
+
+</body>
+</html>

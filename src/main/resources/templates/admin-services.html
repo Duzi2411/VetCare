@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="bg" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Управление на услуги</title>
+</head>
+<body>
+
+<h1>Управление на ветеринарни услуги</h1>
+
+<a th:href="@{/admin/services/add}">Добави нова услуга</a>
+
+<table>
+    <thead>
+    <tr>
+        <th>Име</th>
+        <th>Описание</th>
+        <th>Цена</th>
+        <th>Продължителност</th>
+        <th>Действия</th>
+    </tr>
+    </thead>
+
+    <tbody>
+    <tr th:each="service : ${services}">
+        <td th:text="${service.name}"></td>
+        <td th:text="${service.description}"></td>
+        <td th:text="${service.price} + ' лв.'"></td>
+        <td th:text="${service.durationMinutes} + ' мин.'"></td>
+        <td>
+            <a th:href="@{/admin/services/edit/{id}(id=${service.id})}">
+                Редактирай
+            </a>
+
+            <form th:action="@{/admin/services/delete/{id}(id=${service.id})}"
+                  method="post">
+                <button type="submit">Изтрий</button>
+            </form>
+        </td>
+    </tr>
+    </tbody>
+</table>
+
+<a th:href="@{/admin}">Назад към администрацията</a>
+
+</body>
+</html>

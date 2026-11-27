@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="bg" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Ветеринарни услуги</title>
+</head>
+<body>
+
+<h1>Нашите ветеринарни услуги</h1>
+
+<div th:if="${#lists.isEmpty(services)}">
+  <p>В момента няма налични услуги.</p>
+</div>
+
+<div th:each="service : ${services}">
+  <h2 th:text="${service.name}"></h2>
+  <p th:text="${service.description}"></p>
+  <p>
+    Цена:
+    <span th:text="${service.price}"></span> лв.
+  </p>
+  <p>
+    Продължителност:
+    <span th:text="${service.durationMinutes}"></span> минути
+  </p>
+  <hr>
+</div>
+
+<a th:href="@{/}">Начало</a>
+
+</body>
+</html>

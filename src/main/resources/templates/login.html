@@ -1,0 +1,48 @@
+
+<!DOCTYPE html>
+<html lang="bg" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Вход - VetCare</title>
+</head>
+<body>
+
+<h1>VetCare</h1>
+<h2>Вход в профила</h2>
+
+<form th:action="@{/login}" method="post">
+
+    <div>
+        <label for="username">Имейл:</label>
+        <input type="email" id="username" name="username" required>
+    </div>
+
+    <div>
+        <label for="password">Парола:</label>
+        <input type="password" id="password" name="password" required>
+    </div>
+
+    <button type="submit">Вход</button>
+
+</form>
+
+<p th:if="${param.error}">
+    Грешен имейл или парола!
+</p>
+
+<p th:if="${param.logout}">
+    Успешно излязохте от профила си.
+</p>
+
+<p th:if="${param.registered}">
+    Регистрацията е успешна!
+</p>
+
+<p>
+    Нямаш профил?
+    <a th:href="@{/register}">Регистрирай се</a>
+</p>
+
+</body>
+</html>
