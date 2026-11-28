@@ -9,4 +9,6 @@ import java.util.UUID;
 public interface MedicalRecordRepository extends JpaRepository<MedicalRecord, UUID> {
 
     List<MedicalRecord> findByPetId(UUID petId);
+
+    void deleteByPetId(UUID petId);
 }

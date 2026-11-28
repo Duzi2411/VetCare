@@ -9,4 +9,6 @@ import java.util.UUID;
 public interface AppointmentRepository extends JpaRepository<Appointment, UUID> {
 
     List<Appointment> findByPetOwnerId(UUID ownerId);
+
+    void deleteByPetId(UUID petId);
 }

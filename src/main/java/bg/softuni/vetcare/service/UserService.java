@@ -84,4 +84,5 @@ public class UserService {
 
         logger.info("Password changed for user ID: {}", userId);
     }
+
 }

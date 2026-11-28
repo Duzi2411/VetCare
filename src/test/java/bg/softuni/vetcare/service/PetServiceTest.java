@@ -3,6 +3,8 @@ package bg.softuni.vetcare.service;
 import bg.softuni.vetcare.entity.Pet;
 import bg.softuni.vetcare.entity.User;
 import bg.softuni.vetcare.exception.ResourceNotFoundException;
+import bg.softuni.vetcare.repository.AppointmentRepository;
+import bg.softuni.vetcare.repository.MedicalRecordRepository;
 import bg.softuni.vetcare.repository.PetRepository;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -23,6 +25,12 @@ class PetServiceTest {
 
     @Mock
     private PetRepository petRepository;
+
+    @Mock
+    private AppointmentRepository appointmentRepository;
+
+    @Mock
+    private MedicalRecordRepository medicalRecordRepository;
 
     @InjectMocks
     private PetService petService;
@@ -112,9 +120,15 @@ class PetServiceTest {
     }
 
     @Test
-    void deletePetShouldDeletePetById() {
+    void deletePetShouldDeleteRelatedRecordsAndPet() {
+        when(petRepository.findById(petId))
+                .thenReturn(Optional.of(pet));
+
         petService.deletePet(petId);
 
-        verify(petRepository).deleteById(petId);
+        verify(petRepository).findById(petId);
+        verify(appointmentRepository).deleteByPetId(petId);
+        verify(medicalRecordRepository).deleteByPetId(petId);
+        verify(petRepository).delete(pet);
     }
 }
