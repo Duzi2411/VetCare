@@ -38,11 +38,17 @@ VetCare е уеб платформа за управление на ветери
 - Административен панел.
 - Връзка с REST микросървиса чрез OpenFeign.
 
+**GitHub repository:**  
+https://github.com/Duzi2411/VetCare
+
 ### 2. VetCare Service
 
 Самостоятелен REST микросървис за управление на ветеринарни услуги.
 
 Предоставя CRUD операции чрез REST API и използва собствена MySQL база данни.
+
+**GitHub repository:**  
+https://github.com/Duzi2411/VetCare-Service
 
 Основен API адрес:
 
@@ -131,4 +137,4 @@ mvn clean verify
 
 ## Автор
 
-VetCare – Spring Boot проект, разработен с Java 21.
+Ялдъз Тюфекчи
