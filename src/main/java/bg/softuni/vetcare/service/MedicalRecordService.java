@@ -1,6 +1,7 @@
 package bg.softuni.vetcare.service;
 
 import bg.softuni.vetcare.entity.MedicalRecord;
+import bg.softuni.vetcare.exception.ResourceNotFoundException;
 import bg.softuni.vetcare.repository.MedicalRecordRepository;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -42,7 +43,7 @@ public class MedicalRecordService {
     public MedicalRecord getMedicalRecordById(UUID id) {
         return medicalRecordRepository.findById(id)
                 .orElseThrow(() ->
-                        new IllegalArgumentException(
+                        new ResourceNotFoundException(
                                 "Медицинският запис не е намерен."
                         ));
     }

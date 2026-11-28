@@ -2,6 +2,7 @@ package bg.softuni.vetcare.service;
 
 import bg.softuni.vetcare.entity.Role;
 import bg.softuni.vetcare.entity.User;
+import bg.softuni.vetcare.exception.ResourceNotFoundException;
 import bg.softuni.vetcare.repository.UserRepository;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -35,7 +36,7 @@ public class AdminService {
     public void changeUserRole(UUID userId, Role role) {
         User user = userRepository.findById(userId)
                 .orElseThrow(() ->
-                        new IllegalArgumentException("Потребителят не е намерен."));
+                        new ResourceNotFoundException("Потребителят не е намерен."));
 
         user.setRole(role);
         userRepository.save(user);

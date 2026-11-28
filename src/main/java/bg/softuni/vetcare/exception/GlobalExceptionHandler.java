@@ -13,6 +13,20 @@ public class GlobalExceptionHandler {
     private static final Logger logger =
             LoggerFactory.getLogger(GlobalExceptionHandler.class);
 
+    @ExceptionHandler(ResourceNotFoundException.class)
+    public String handleResourceNotFound(
+            ResourceNotFoundException exception,
+            HttpServletRequest request,
+            Model model
+    ) {
+        logger.warn("Resource not found at {}: {}",
+                request.getRequestURI(), exception.getMessage());
+
+        model.addAttribute("errorMessage", exception.getMessage());
+
+        return "error";
+    }
+
     @ExceptionHandler(IllegalArgumentException.class)
     public String handleIllegalArgument(
             IllegalArgumentException exception,

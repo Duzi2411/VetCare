@@ -1,6 +1,7 @@
 package bg.softuni.vetcare.service;
 
 import bg.softuni.vetcare.entity.Pet;
+import bg.softuni.vetcare.exception.ResourceNotFoundException;
 import bg.softuni.vetcare.repository.PetRepository;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -14,7 +15,8 @@ import java.util.UUID;
 @Service
 public class PetService {
 
-    private static final Logger logger = LoggerFactory.getLogger(PetService.class);
+    private static final Logger logger =
+            LoggerFactory.getLogger(PetService.class);
 
     private final PetRepository petRepository;
 
@@ -36,7 +38,8 @@ public class PetService {
 
     public Pet getPetById(UUID id) {
         return petRepository.findById(id)
-                .orElseThrow(() -> new IllegalArgumentException("Любимецът не е намерен."));
+                .orElseThrow(() ->
+                        new ResourceNotFoundException("Любимецът не е намерен."));
     }
 
     @CacheEvict(value = "pets", allEntries = true)

@@ -2,6 +2,7 @@ package bg.softuni.vetcare.service;
 
 import bg.softuni.vetcare.entity.Appointment;
 import bg.softuni.vetcare.entity.AppointmentStatus;
+import bg.softuni.vetcare.exception.ResourceNotFoundException;
 import bg.softuni.vetcare.repository.AppointmentRepository;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -45,7 +46,7 @@ public class AppointmentService {
     public Appointment getAppointmentById(UUID id) {
         return appointmentRepository.findById(id)
                 .orElseThrow(() ->
-                        new IllegalArgumentException("Часът не е намерен."));
+                        new ResourceNotFoundException("Часът не е намерен."));
     }
 
     @Transactional
