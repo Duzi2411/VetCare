@@ -1,0 +1,266 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --green: #315f47;
+    --green-dark: #244b3b;
+    --green-light: #e8f1eb;
+    --green-soft: #f5f7f3;
+    --background: #f5f7f3;
+    --white: #ffffff;
+    --text: #263b32;
+    --muted: #829087;
+    --border: #dce5dc;
+    --danger: #c65353;
+    --success: #367653;
+    --shadow: 0 8px 30px rgba(39, 65, 49, 0.07);
+    --radius: 16px;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    font-size: 16px;
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.6;
+    color: var(--text);
+    background: var(--background);
+    -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    color: var(--green-dark);
+    font-family: 'DM Sans', sans-serif;
+    line-height: 1.25;
+    font-weight: 700;
+    margin-top: 0;
+}
+
+h1 {
+    font-size: 32px;
+}
+
+h2 {
+    font-size: 26px;
+}
+
+h3 {
+    font-size: 20px;
+}
+
+p, li, label, input, select, textarea, button, a, td, th {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+}
+
+p {
+    color: var(--muted);
+}
+
+a {
+    color: var(--green);
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.2s ease;
+}
+
+a:hover {
+    color: #72977d;
+}
+
+button,
+.btn,
+input[type="submit"] {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 11px 22px;
+    border: 1px solid var(--green);
+    border-radius: 10px;
+    background: var(--green);
+    color: var(--white);
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+button:hover,
+.btn:hover,
+input[type="submit"]:hover {
+    background: var(--green-dark);
+    border-color: var(--green-dark);
+    color: var(--white);
+    transform: translateY(-1px);
+}
+
+input,
+select,
+textarea {
+    width: 100%;
+    min-height: 44px;
+    padding: 11px 14px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    outline: none;
+    background: var(--white);
+    color: var(--text);
+    font-size: 14px;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: #72977d;
+    box-shadow: 0 0 0 3px rgba(114, 151, 125, 0.13);
+}
+
+textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+label {
+    display: block;
+    margin-bottom: 7px;
+    color: var(--text);
+    font-weight: 600;
+}
+
+form {
+    width: 100%;
+}
+
+form > div {
+    margin-bottom: 18px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--white);
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+}
+
+th {
+    padding: 15px;
+    background: var(--green-light);
+    color: var(--green-dark);
+    text-align: left;
+    font-weight: 700;
+}
+
+td {
+    padding: 14px 15px;
+    border-bottom: 1px solid var(--border);
+    color: var(--text);
+}
+
+tr:last-child td {
+    border-bottom: none;
+}
+
+.card,
+.panel,
+.content-card {
+    padding: 26px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--white);
+    box-shadow: var(--shadow);
+}
+
+ul {
+    padding-left: 22px;
+}
+
+li {
+    margin-bottom: 7px;
+}
+
+.alert,
+.error,
+.success,
+.message {
+    padding: 13px 16px;
+    margin: 15px 0;
+    border-radius: 10px;
+    font-size: 14px;
+}
+
+.error {
+    background: #fff0f0;
+    color: var(--danger);
+    border: 1px solid #f2d1d1;
+}
+
+.success {
+    background: #eaf5ed;
+    color: var(--success);
+    border: 1px solid #cce5d3;
+}
+
+hr {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 25px 0;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+footer {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+@media (max-width: 768px) {
+    html {
+        font-size: 15px;
+    }
+
+    h1 {
+        font-size: 27px;
+    }
+
+    h2 {
+        font-size: 23px;
+    }
+
+    h3 {
+        font-size: 19px;
+    }
+
+    .card,
+    .panel,
+    .content-card {
+        padding: 18px;
+    }
+
+    table {
+        display: block;
+        overflow-x: auto;
+    }
+
+    button,
+    .btn,
+    input[type="submit"] {
+        max-width: 100%;
+    }
+}

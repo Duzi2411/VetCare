@@ -2,17 +2,151 @@
 <html lang="bg" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
-    <title>Възникна грешка</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Възникна грешка | VetCare</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            font-family: 'DM Sans', sans-serif;
+            background: #f5f7f3;
+            color: #263b32;
+        }
+
+        .navbar {
+            min-height: 64px;
+            display: flex;
+            align-items: center;
+            padding: 0 7%;
+            background: #244b3b;
+            box-shadow: 0 3px 12px rgba(30, 60, 45, .12);
+        }
+
+        .logo {
+            color: #fff;
+            font-size: 22px;
+            font-weight: 800;
+            text-decoration: none;
+            letter-spacing: -.8px;
+        }
+
+        .container {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 25px 20px;
+        }
+
+        .error-card {
+            width: 100%;
+            max-width: 480px;
+            padding: 35px 32px;
+            background: #fff;
+            border: 1px solid #e8eee7;
+            border-radius: 19px;
+            box-shadow: 0 8px 30px rgba(39, 65, 49, .07);
+            text-align: center;
+        }
+
+        .error-icon {
+            width: 62px;
+            height: 62px;
+            margin: 0 auto 17px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background: #f9eeee;
+            color: #c45b5b;
+            font-size: 30px;
+            font-weight: 700;
+        }
+
+        h1 {
+            margin: 0 0 10px;
+            color: #244b3b;
+            font-size: 26px;
+            font-weight: 800;
+            letter-spacing: -1px;
+        }
+
+        .message {
+            margin: 0 auto 22px;
+            color: #78877d;
+            font-size: 13px;
+            line-height: 1.6;
+            overflow-wrap: anywhere;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 11px 21px;
+            border-radius: 9px;
+            background: #315f47;
+            color: #fff;
+            font-size: 13px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: all .2s;
+        }
+
+        .btn:hover {
+            background: #244b3b;
+            transform: translateY(-1px);
+        }
+
+        @media (max-width: 600px) {
+            .navbar {
+                padding: 0 5%;
+            }
+
+            .error-card {
+                padding: 30px 20px;
+            }
+
+            h1 {
+                font-size: 23px;
+            }
+        }
+    </style>
 </head>
+
 <body>
 
-<h1>Възникна грешка</h1>
+<nav class="navbar">
+    <a th:href="@{/}" class="logo">VetCare</a>
+</nav>
 
-<p th:text="${errorMessage}">
-    Възникна проблем.
-</p>
+<main class="container">
+    <section class="error-card">
 
-<a th:href="@{/}">Обратно към началната страница</a>
+        <div class="error-icon">!</div>
+
+        <h1>Възникна грешка</h1>
+
+        <p class="message" th:text="${errorMessage}">
+            Възникна проблем. Моля, опитайте отново.
+        </p>
+
+        <a th:href="@{/}" class="btn">
+            Обратно към началната страница
+        </a>
+
+    </section>
+</main>
 
 </body>
 </html>

@@ -2,51 +2,417 @@
 <html lang="bg" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
-    <title>Потребители - VetCare</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Управление на потребители | VetCare</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: 'DM Sans', Arial, sans-serif;
+            color: #244638;
+            background:
+                    radial-gradient(ellipse at 10% 10%, rgba(190, 220, 199, .35), transparent 35%),
+                    #f8f9f6;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        .navbar {
+            width: 100%;
+            background: rgba(255, 255, 255, .95);
+            border-bottom: 1px solid #e9eee9;
+            box-shadow: 0 3px 15px rgba(30, 70, 50, .035);
+        }
+
+        .nav-content {
+            max-width: 1160px;
+            min-height: 76px;
+            margin: 0 auto;
+            padding: 0 25px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            color: #174d3b;
+            font-size: 23px;
+            font-weight: 800;
+            letter-spacing: -1px;
+        }
+
+        .logo-icon {
+            width: 42px;
+            height: 42px;
+            display: grid;
+            place-items: center;
+            border-radius: 13px;
+            background: #e8f1eb;
+            font-size: 21px;
+        }
+
+        .nav-link {
+            color: #567366;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .nav-link:hover {
+            color: #174d3b;
+        }
+
+        .container {
+            max-width: 1160px;
+            margin: 0 auto;
+            padding: 55px 22px 70px;
+        }
+
+        .page-heading {
+            margin-bottom: 30px;
+        }
+
+        .eyebrow {
+            display: inline-block;
+            margin-bottom: 12px;
+            padding: 7px 13px;
+            border-radius: 30px;
+            background: #e8f1eb;
+            color: #286347;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: .5px;
+        }
+
+        .page-heading h1 {
+            margin: 0;
+            color: #174d3b;
+            font-size: 31px;
+            font-weight: 800;
+            letter-spacing: -1px;
+        }
+
+        .page-heading p {
+            margin: 10px 0 0;
+            color: #87958c;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .users-card {
+            overflow: hidden;
+            background: white;
+            border: 1px solid #e9eee9;
+            border-radius: 19px;
+            box-shadow: 0 14px 40px rgba(31, 75, 55, .06);
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            padding: 25px 28px;
+            border-bottom: 1px solid #edf1ed;
+        }
+
+        .card-icon {
+            width: 45px;
+            height: 45px;
+            display: grid;
+            place-items: center;
+            border-radius: 14px;
+            background: #edf5ef;
+            font-size: 22px;
+        }
+
+        .card-header h2 {
+            margin: 0;
+            color: #244638;
+            font-size: 16px;
+            font-weight: 800;
+        }
+
+        .card-header p {
+            margin: 5px 0 0;
+            color: #94a097;
+            font-size: 12px;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+        }
+
+        thead {
+            background: #f7f9f6;
+        }
+
+        th {
+            padding: 16px 20px;
+            color: #72857a;
+            font-size: 11px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: .5px;
+            white-space: nowrap;
+        }
+
+        td {
+            padding: 17px 20px;
+            border-top: 1px solid #edf1ed;
+            color: #52695c;
+            font-size: 13px;
+            vertical-align: middle;
+        }
+
+        tbody tr {
+            transition: background .2s ease;
+        }
+
+        tbody tr:hover {
+            background: #fbfcfa;
+        }
+
+        .user-name {
+            color: #244638;
+            font-weight: 700;
+        }
+
+        .user-email {
+            color: #718278;
+        }
+
+        .role-badge {
+            display: inline-block;
+            padding: 6px 11px;
+            border-radius: 20px;
+            background: #edf5ef;
+            color: #39704e;
+            font-size: 11px;
+            font-weight: 800;
+        }
+
+        .role-badge.admin {
+            background: #f1edf7;
+            color: #765b9a;
+        }
+
+        .role-form {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            min-width: 205px;
+        }
+
+        .role-select {
+            min-height: 38px;
+            padding: 8px 11px;
+            border: 1px solid #e1e9e2;
+            border-radius: 8px;
+            outline: none;
+            background: #fbfcfa;
+            color: #355747;
+            font-family: inherit;
+            font-size: 12px;
+            cursor: pointer;
+        }
+
+        .role-select:focus {
+            border-color: #6b9b7c;
+            box-shadow: 0 0 0 3px rgba(107, 155, 124, .12);
+        }
+
+        .save-button {
+            min-height: 38px;
+            padding: 8px 14px;
+            border: none;
+            border-radius: 8px;
+            background: #174d3b;
+            color: white;
+            font-family: inherit;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all .2s ease;
+        }
+
+        .save-button:hover {
+            background: #28674d;
+            transform: translateY(-1px);
+        }
+
+        .page-footer {
+            margin-top: 25px;
+            padding-top: 22px;
+            border-top: 1px solid #e7ece7;
+        }
+
+        .page-footer a {
+            color: #718278;
+            font-size: 12px;
+            font-weight: 700;
+            transition: color .2s ease;
+        }
+
+        .page-footer a:hover {
+            color: #174d3b;
+        }
+
+        @media (max-width: 700px) {
+            .nav-content {
+                min-height: 66px;
+                padding: 0 18px;
+            }
+
+            .container {
+                padding: 35px 16px 50px;
+            }
+
+            .page-heading h1 {
+                font-size: 26px;
+            }
+
+            .card-header {
+                padding: 21px 18px;
+            }
+
+            th,
+            td {
+                padding: 14px 16px;
+            }
+        }
+    </style>
 </head>
+
 <body>
 
-<h1>Управление на потребители</h1>
+<header class="navbar">
+    <div class="nav-content">
 
-<table border="1">
-    <thead>
-    <tr>
-        <th>Име</th>
-        <th>Фамилия</th>
-        <th>Имейл</th>
-        <th>Роля</th>
-        <th>Промяна на роля</th>
-    </tr>
-    </thead>
+        <a th:href="@{/}" class="logo">
+            <span class="logo-icon">🐾</span>
+            VetCare
+        </a>
 
-    <tbody>
-    <tr th:each="user : ${users}">
-        <td th:text="${user.firstName}"></td>
-        <td th:text="${user.lastName}"></td>
-        <td th:text="${user.email}"></td>
-        <td th:text="${user.role}"></td>
+        <a th:href="@{/admin}" class="nav-link">
+            Административен панел
+        </a>
 
-        <td>
-            <form th:action="@{/admin/users/{id}/role(id=${user.id})}"
-                  method="post">
+    </div>
+</header>
 
-                <select name="role">
-                    <option th:each="role : ${roles}"
-                            th:value="${role}"
-                            th:text="${role}"
-                            th:selected="${role == user.role}">
-                    </option>
-                </select>
+<main class="container">
 
-                <button type="submit">Запази</button>
-            </form>
-        </td>
-    </tr>
-    </tbody>
-</table>
+    <section class="page-heading">
+        <span class="eyebrow">⚙️ ADMINISTRATION</span>
+        <h1>Управление на потребители</h1>
+        <p>
+            Преглеждайте регистрираните потребители и управлявайте
+            техните роли в платформата VetCare.
+        </p>
+    </section>
 
-<br>
-<a th:href="@{/admin}">Административен панел</a>
+    <section class="users-card">
+
+        <div class="card-header">
+            <div class="card-icon">👥</div>
+
+            <div>
+                <h2>Потребители</h2>
+                <p>Информация и управление на потребителските роли</p>
+            </div>
+        </div>
+
+        <div class="table-wrapper">
+
+            <table>
+                <thead>
+                <tr>
+                    <th>Име</th>
+                    <th>Фамилия</th>
+                    <th>Имейл</th>
+                    <th>Роля</th>
+                    <th>Промяна на роля</th>
+                </tr>
+                </thead>
+
+                <tbody>
+                <tr th:each="user : ${users}">
+
+                    <td>
+                        <span class="user-name"
+                              th:text="${user.firstName}"></span>
+                    </td>
+
+                    <td th:text="${user.lastName}"></td>
+
+                    <td>
+                        <span class="user-email"
+                              th:text="${user.email}"></span>
+                    </td>
+
+                    <td>
+                        <span class="role-badge"
+                              th:classappend="${user.role.name() == 'ADMIN'} ? ' admin' : ''"
+                              th:text="${user.role}">
+                        </span>
+                    </td>
+
+                    <td>
+                        <form class="role-form"
+                              th:action="@{/admin/users/{id}/role(id=${user.id})}"
+                              method="post">
+
+                            <select name="role" class="role-select">
+                                <option th:each="role : ${roles}"
+                                        th:value="${role}"
+                                        th:text="${role}"
+                                        th:selected="${role == user.role}">
+                                </option>
+                            </select>
+
+                            <button type="submit" class="save-button">
+                                Запази
+                            </button>
+
+                        </form>
+                    </td>
+
+                </tr>
+                </tbody>
+            </table>
+
+        </div>
+
+    </section>
+
+    <footer class="page-footer">
+        <a th:href="@{/admin}">
+            ← Административен панел
+        </a>
+    </footer>
+
+</main>
 
 </body>
 </html>

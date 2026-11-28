@@ -3,103 +3,484 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Моят профил - VetCare</title>
+    <title>Моят профил | VetCare</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: 'DM Sans', Arial, sans-serif;
+            color: #244638;
+            background:
+                    radial-gradient(ellipse at 10% 10%, rgba(190, 220, 199, .35), transparent 35%),
+                    #f8f9f6;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        .navbar {
+            width: 100%;
+            background: rgba(255, 255, 255, .95);
+            border-bottom: 1px solid #e9eee9;
+            box-shadow: 0 3px 15px rgba(30, 70, 50, .035);
+        }
+
+        .nav-content {
+            max-width: 1160px;
+            min-height: 64px;
+            margin: 0 auto;
+            padding: 0 25px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #174d3b;
+            font-size: 21px;
+            font-weight: 800;
+            letter-spacing: -1px;
+        }
+
+        .logo-icon {
+            width: 37px;
+            height: 37px;
+            display: grid;
+            place-items: center;
+            border-radius: 11px;
+            background: #e8f1eb;
+            font-size: 19px;
+        }
+
+        .nav-link {
+            color: #567366;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .nav-link:hover {
+            color: #174d3b;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 27px 22px 20px;
+        }
+
+        .page-heading {
+            margin-bottom: 20px;
+        }
+
+        .eyebrow {
+            display: inline-block;
+            margin-bottom: 7px;
+            padding: 5px 11px;
+            border-radius: 30px;
+            background: #e8f1eb;
+            color: #286347;
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: .5px;
+        }
+
+        .page-heading h1 {
+            margin: 0;
+            color: #174d3b;
+            font-size: 27px;
+            font-weight: 800;
+            letter-spacing: -1px;
+        }
+
+        .page-heading p {
+            margin: 6px 0 0;
+            color: #87958c;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        .notice {
+            margin-bottom: 12px;
+            padding: 10px 14px;
+            border-radius: 9px;
+            font-size: 12px;
+            line-height: 1.5;
+        }
+
+        .notice-success {
+            border: 1px solid #d2e8d8;
+            background: #edf7ef;
+            color: #34734a;
+        }
+
+        .notice-error {
+            border: 1px solid #f0d4d0;
+            background: #fff5f3;
+            color: #ad5149;
+        }
+
+        .forms-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+            align-items: start;
+        }
+
+        .form-card {
+            position: relative;
+            overflow: hidden;
+            padding: 23px 24px;
+            background: white;
+            border: 1px solid #e9eee9;
+            border-radius: 16px;
+            box-shadow: 0 10px 28px rgba(31, 75, 55, .05);
+        }
+
+        .form-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #174d3b, #83ae91, #d2e4d5);
+        }
+
+        .card-heading {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            margin-bottom: 19px;
+        }
+
+        .card-icon {
+            width: 41px;
+            height: 41px;
+            display: grid;
+            place-items: center;
+            flex-shrink: 0;
+            border-radius: 12px;
+            background: #edf5ef;
+            font-size: 19px;
+        }
+
+        .card-heading h2 {
+            margin: 0;
+            color: #244638;
+            font-size: 15px;
+            font-weight: 800;
+        }
+
+        .card-heading p {
+            margin: 4px 0 0;
+            color: #94a097;
+            font-size: 11px;
+        }
+
+        .form-group {
+            margin-bottom: 13px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 6px;
+            color: #355747;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        input {
+            width: 100%;
+            min-height: 41px;
+            padding: 10px 12px;
+            border: 1px solid #e1e9e2;
+            border-radius: 8px;
+            outline: none;
+            background: #fbfcfa;
+            color: #355747;
+            font-family: inherit;
+            font-size: 12px;
+            transition: all .2s ease;
+        }
+
+        input:focus {
+            border-color: #6b9b7c;
+            background: white;
+            box-shadow: 0 0 0 3px rgba(107, 155, 124, .12);
+        }
+
+        input::placeholder {
+            color: #aab5ad;
+        }
+
+        .field-error {
+            margin: 5px 0 0;
+            color: #bd6259;
+            font-size: 11px;
+        }
+
+        .submit-button {
+            width: 100%;
+            min-height: 42px;
+            margin-top: 4px;
+            border: none;
+            border-radius: 9px;
+            background: linear-gradient(135deg, #174d3b, #21664c);
+            color: white;
+            font-family: inherit;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 6px 14px rgba(23, 77, 59, .12);
+            transition: all .2s ease;
+        }
+
+        .submit-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 9px 18px rgba(23, 77, 59, .18);
+        }
+
+        .page-footer {
+            margin-top: 20px;
+            padding-top: 15px;
+            border-top: 1px solid #e7ece7;
+        }
+
+        .page-footer a {
+            color: #718278;
+            font-size: 12px;
+            font-weight: 700;
+            transition: color .2s ease;
+        }
+
+        .page-footer a:hover {
+            color: #174d3b;
+        }
+
+        @media (max-width: 750px) {
+            .forms-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .container {
+                padding: 25px 16px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .nav-content {
+                min-height: 60px;
+                padding: 0 18px;
+            }
+
+            .page-heading h1 {
+                font-size: 24px;
+            }
+
+            .form-card {
+                padding: 21px 18px;
+            }
+        }
+    </style>
 </head>
+
 <body>
 
-<header>
-    <h1>VetCare</h1>
-    <h2>Моят профил</h2>
+<header class="navbar">
+    <div class="nav-content">
+        <a th:href="@{/}" class="logo">
+            <span class="logo-icon">🐾</span>
+            VetCare
+        </a>
+
+        <a th:href="@{/}" class="nav-link">
+            Начало
+        </a>
+    </div>
 </header>
 
-<main>
+<main class="container">
 
-    <p th:if="${param.updated}">
-        Профилът е обновен успешно!
-    </p>
-
-    <p th:if="${param.passwordChanged}">
-        Паролата е сменена успешно!
-    </p>
-
-    <p th:if="${error}" th:text="${error}"></p>
-
-    <section>
-        <h3>Редактиране на лични данни</h3>
-
-        <form th:action="@{/profile}" th:object="${profile}" method="post">
-
-            <div>
-                <label for="firstName">Име:</label>
-                <input type="text" id="firstName"
-                       th:field="*{firstName}" required maxlength="50">
-                <p th:if="${#fields.hasErrors('firstName')}"
-                   th:errors="*{firstName}"></p>
-            </div>
-
-            <div>
-                <label for="lastName">Фамилия:</label>
-                <input type="text" id="lastName"
-                       th:field="*{lastName}" required maxlength="50">
-                <p th:if="${#fields.hasErrors('lastName')}"
-                   th:errors="*{lastName}"></p>
-            </div>
-
-            <div>
-                <label for="email">Имейл:</label>
-                <input type="email" id="email"
-                       th:field="*{email}" required>
-                <p th:if="${#fields.hasErrors('email')}"
-                   th:errors="*{email}"></p>
-            </div>
-
-            <button type="submit">Запази промените</button>
-
-        </form>
+    <section class="page-heading">
+        <span class="eyebrow">👤 Личен профил</span>
+        <h1>Моят профил</h1>
+        <p>
+            Управлявайте личните си данни и настройките за сигурност
+            на вашия VetCare акаунт.
+        </p>
     </section>
 
-    <hr>
+    <div class="notice notice-success" th:if="${param.updated}">
+        ✓ Профилът е обновен успешно!
+    </div>
 
-    <section>
-        <h3>Смяна на парола</h3>
+    <div class="notice notice-success" th:if="${param.passwordChanged}">
+        ✓ Паролата е сменена успешно!
+    </div>
 
-        <p th:if="${passwordError}" th:text="${passwordError}"></p>
+    <div class="notice notice-error" th:if="${error}" th:text="${error}"></div>
 
-        <form th:action="@{/profile/change-password}"
-              th:object="${changePassword}" method="post">
+    <div class="forms-grid">
 
-            <div>
-                <label for="oldPassword">Стара парола:</label>
-                <input type="password" id="oldPassword"
-                       th:field="*{oldPassword}" required>
-                <p th:if="${#fields.hasErrors('oldPassword')}"
-                   th:errors="*{oldPassword}"></p>
+        <section class="form-card">
+
+            <div class="card-heading">
+                <div class="card-icon">👤</div>
+
+                <div>
+                    <h2>Редактиране на лични данни</h2>
+                    <p>Актуализирайте информацията във вашия профил.</p>
+                </div>
             </div>
 
-            <div>
-                <label for="newPassword">Нова парола:</label>
-                <input type="password" id="newPassword"
-                       th:field="*{newPassword}" required minlength="8">
-                <p th:if="${#fields.hasErrors('newPassword')}"
-                   th:errors="*{newPassword}"></p>
+            <form th:action="@{/profile}"
+                  th:object="${profile}"
+                  method="post">
+
+                <div class="form-group">
+                    <label for="firstName">Име</label>
+
+                    <input type="text"
+                           id="firstName"
+                           th:field="*{firstName}"
+                           maxlength="50"
+                           placeholder="Въведете вашето име"
+                           required>
+
+                    <p class="field-error"
+                       th:if="${#fields.hasErrors('firstName')}"
+                       th:errors="*{firstName}"></p>
+                </div>
+
+                <div class="form-group">
+                    <label for="lastName">Фамилия</label>
+
+                    <input type="text"
+                           id="lastName"
+                           th:field="*{lastName}"
+                           maxlength="50"
+                           placeholder="Въведете вашата фамилия"
+                           required>
+
+                    <p class="field-error"
+                       th:if="${#fields.hasErrors('lastName')}"
+                       th:errors="*{lastName}"></p>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Имейл</label>
+
+                    <input type="email"
+                           id="email"
+                           th:field="*{email}"
+                           placeholder="Въведете вашия имейл"
+                           required>
+
+                    <p class="field-error"
+                       th:if="${#fields.hasErrors('email')}"
+                       th:errors="*{email}"></p>
+                </div>
+
+                <button type="submit" class="submit-button">
+                    Запази промените
+                </button>
+
+            </form>
+
+        </section>
+
+        <section class="form-card">
+
+            <div class="card-heading">
+                <div class="card-icon">🔐</div>
+
+                <div>
+                    <h2>Смяна на парола</h2>
+                    <p>Защитете профила си с нова сигурна парола.</p>
+                </div>
             </div>
 
-            <div>
-                <label for="confirmPassword">Потвърди новата парола:</label>
-                <input type="password" id="confirmPassword"
-                       th:field="*{confirmPassword}" required>
-                <p th:if="${#fields.hasErrors('confirmPassword')}"
-                   th:errors="*{confirmPassword}"></p>
+            <div class="notice notice-error"
+                 th:if="${passwordError}"
+                 th:text="${passwordError}">
             </div>
 
-            <button type="submit">Смени паролата</button>
+            <form th:action="@{/profile/change-password}"
+                  th:object="${changePassword}"
+                  method="post">
 
-        </form>
-    </section>
+                <div class="form-group">
+                    <label for="oldPassword">Стара парола</label>
 
-    <hr>
+                    <input type="password"
+                           id="oldPassword"
+                           th:field="*{oldPassword}"
+                           placeholder="Въведете старата парола"
+                           required>
 
-    <a th:href="@{/}">Начало</a>
+                    <p class="field-error"
+                       th:if="${#fields.hasErrors('oldPassword')}"
+                       th:errors="*{oldPassword}"></p>
+                </div>
+
+                <div class="form-group">
+                    <label for="newPassword">Нова парола</label>
+
+                    <input type="password"
+                           id="newPassword"
+                           th:field="*{newPassword}"
+                           minlength="8"
+                           placeholder="Въведете новата парола"
+                           required>
+
+                    <p class="field-error"
+                       th:if="${#fields.hasErrors('newPassword')}"
+                       th:errors="*{newPassword}"></p>
+                </div>
+
+                <div class="form-group">
+                    <label for="confirmPassword">Потвърди новата парола</label>
+
+                    <input type="password"
+                           id="confirmPassword"
+                           th:field="*{confirmPassword}"
+                           placeholder="Повторете новата парола"
+                           required>
+
+                    <p class="field-error"
+                       th:if="${#fields.hasErrors('confirmPassword')}"
+                       th:errors="*{confirmPassword}"></p>
+                </div>
+
+                <button type="submit" class="submit-button">
+                    Смени паролата
+                </button>
+
+            </form>
+
+        </section>
+
+    </div>
+
+    <footer class="page-footer">
+        <a th:href="@{/}">
+            ← Обратно към началото
+        </a>
+    </footer>
 
 </main>
 

@@ -1,48 +1,329 @@
-
 <!DOCTYPE html>
 <html lang="bg" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Вход - VetCare</title>
+
+    <title>Вход | VetCare</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px 16px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'DM Sans', Arial, sans-serif;
+            font-size: 13px;
+            color: #183f32;
+            background:
+                    radial-gradient(ellipse at 12% 12%, rgba(190, 220, 199, .55), transparent 38%),
+                    radial-gradient(ellipse at 90% 85%, rgba(219, 232, 216, .55), transparent 35%),
+                    #f8f9f5;
+        }
+
+        .login-card {
+            position: relative;
+            width: 100%;
+            max-width: 420px;
+            padding: 29px 35px 25px;
+            overflow: hidden;
+            background: rgba(255, 255, 255, .94);
+            border: 1px solid rgba(224, 233, 225, .9);
+            border-radius: 21px;
+            box-shadow:
+                    0 20px 55px rgba(31, 75, 55, .09),
+                    0 3px 12px rgba(31, 75, 55, .03);
+        }
+
+        .login-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #174d3b, #82b99a, #c6dfca);
+        }
+
+        .login-logo {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .login-logo-icon {
+            width: 54px;
+            height: 54px;
+            margin: 0 auto 9px;
+            display: grid;
+            place-items: center;
+            border-radius: 17px;
+            background: linear-gradient(145deg, #eaf3ec, #dcece1);
+            font-size: 25px;
+            box-shadow: 0 6px 15px rgba(35, 91, 64, .08);
+        }
+
+        .login-logo h1 {
+            margin: 0;
+            color: #174d3b;
+            font-size: 25px;
+            font-weight: 800;
+            letter-spacing: -1.2px;
+        }
+
+        .login-logo p {
+            margin: 4px 0 0;
+            color: #89978f;
+            font-size: 11px;
+        }
+
+        .login-heading {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .login-heading h2 {
+            margin: 0 0 5px;
+            color: #193f32;
+            font-size: 22px;
+            font-weight: 800;
+            letter-spacing: -.7px;
+        }
+
+        .login-heading p {
+            margin: 0;
+            color: #89958e;
+            font-size: 11px;
+        }
+
+        .login-form .form-group {
+            margin-bottom: 14px;
+        }
+
+        .login-form label {
+            display: block;
+            margin-bottom: 6px;
+            color: #355a49;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .login-form input {
+            width: 100%;
+            height: 43px;
+            padding: 0 13px;
+            border: 1px solid #e0e8e1;
+            border-radius: 10px;
+            outline: none;
+            background: #f9fbf9;
+            color: #193f32;
+            font-family: inherit;
+            font-size: 12px;
+            transition: all .2s ease;
+        }
+
+        .login-form input:hover {
+            border-color: #b9d0c0;
+        }
+
+        .login-form input:focus {
+            border-color: #4b9671;
+            background: #ffffff;
+            box-shadow: 0 0 0 3px rgba(75, 150, 113, .11);
+        }
+
+        .login-form input::placeholder {
+            color: #a5b0a9;
+        }
+
+        .login-form button {
+            width: 100%;
+            height: 44px;
+            margin-top: 5px;
+            border: none;
+            border-radius: 10px;
+            background: linear-gradient(135deg, #174d3b, #21664c);
+            color: #ffffff;
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 7px 16px rgba(23, 77, 59, .15);
+            transition: all .2s ease;
+        }
+
+        .login-form button:hover {
+            transform: translateY(-2px);
+            background: linear-gradient(135deg, #1d6048, #2c7959);
+            box-shadow: 0 10px 20px rgba(23, 77, 59, .2);
+        }
+
+        .login-form button:active {
+            transform: translateY(0);
+        }
+
+        .login-message {
+            padding: 10px 12px;
+            margin-bottom: 13px;
+            border-radius: 9px;
+            font-size: 11px;
+            text-align: center;
+        }
+
+        .login-error {
+            background: #fff0ef;
+            border: 1px solid #f5d4d1;
+            color: #a83e3e;
+        }
+
+        .login-success {
+            background: #edf8f0;
+            border: 1px solid #d5ead9;
+            color: #267448;
+        }
+
+        .login-footer {
+            margin-top: 19px;
+            text-align: center;
+            color: #89958e;
+            font-size: 12px;
+        }
+
+        .login-footer a {
+            color: #176044;
+            font-weight: 800;
+            text-decoration: none;
+            transition: color .2s ease;
+        }
+
+        .login-footer a:hover {
+            color: #4b9671;
+        }
+
+        .login-divider {
+            width: 100%;
+            height: 1px;
+            margin: 17px 0 13px;
+            background: #edf0ec;
+        }
+
+        .back-home {
+            display: block;
+            text-align: center;
+            color: #87958c;
+            font-size: 11px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: color .2s ease;
+        }
+
+        .back-home:hover {
+            color: #174d3b;
+        }
+
+        .login-note {
+            margin-top: 15px;
+            text-align: center;
+            color: #a0aaa3;
+            font-size: 10px;
+        }
+
+        @media (max-width: 480px) {
+            .login-card {
+                padding: 27px 22px 23px;
+                border-radius: 19px;
+            }
+
+            .login-heading h2 {
+                font-size: 21px;
+            }
+        }
+    </style>
 </head>
+
 <body>
 
-<h1>VetCare</h1>
-<h2>Вход в профила</h2>
+<div class="login-card">
 
-<form th:action="@{/login}" method="post">
-
-    <div>
-        <label for="username">Имейл:</label>
-        <input type="email" id="username" name="username" required>
+    <div class="login-logo">
+        <div class="login-logo-icon">🐾</div>
+        <h1>VetCare</h1>
+        <p>Грижа и любов за вашите любимци</p>
     </div>
 
-    <div>
-        <label for="password">Парола:</label>
-        <input type="password" id="password" name="password" required>
+    <div class="login-heading">
+        <h2>Добре дошли!</h2>
+        <p>Влезте в своя профил и се погрижете за любимеца си.</p>
     </div>
 
-    <button type="submit">Вход</button>
+    <div th:if="${param.error}" class="login-message login-error">
+        Грешен имейл или парола!
+    </div>
 
-</form>
+    <div th:if="${param.logout}" class="login-message login-success">
+        Успешно излязохте от профила си.
+    </div>
 
-<p th:if="${param.error}">
-    Грешен имейл или парола!
-</p>
+    <div th:if="${param.registered}" class="login-message login-success">
+        Регистрацията е успешна!
+    </div>
 
-<p th:if="${param.logout}">
-    Успешно излязохте от профила си.
-</p>
+    <form class="login-form" th:action="@{/login}" method="post">
 
-<p th:if="${param.registered}">
-    Регистрацията е успешна!
-</p>
+        <div class="form-group">
+            <label for="username">Имейл адрес</label>
+            <input
+                    type="email"
+                    id="username"
+                    name="username"
+                    placeholder="example@email.com"
+                    autocomplete="username"
+                    required>
+        </div>
 
-<p>
-    Нямаш профил?
-    <a th:href="@{/register}">Регистрирай се</a>
-</p>
+        <div class="form-group">
+            <label for="password">Парола</label>
+            <input
+                    type="password"
+                    id="password"
+                    name="password"
+                    placeholder="Въведете паролата си"
+                    autocomplete="current-password"
+                    required>
+        </div>
+
+        <button type="submit">Вход в профила →</button>
+
+    </form>
+
+    <div class="login-footer">
+        Нямате профил?
+        <a th:href="@{/register}">Регистрирайте се</a>
+    </div>
+
+    <div class="login-divider"></div>
+
+    <a th:href="@{/}" class="back-home">
+        ← Обратно към началната страница
+    </a>
+
+    <div class="login-note">
+        © 2026 VetCare · Грижа за всеки малък приятел
+    </div>
+
+</div>
 
 </body>
 </html>

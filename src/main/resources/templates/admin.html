@@ -2,19 +2,375 @@
 <html lang="bg" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
-    <title>Административен панел - VetCare</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Административен панел | VetCare</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: 'DM Sans', Arial, sans-serif;
+            color: #244638;
+            background:
+                    radial-gradient(ellipse at 10% 10%, rgba(190, 220, 199, .35), transparent 35%),
+                    #f8f9f6;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        .navbar {
+            width: 100%;
+            background: rgba(255, 255, 255, .95);
+            border-bottom: 1px solid #e9eee9;
+            box-shadow: 0 3px 15px rgba(30, 70, 50, .035);
+        }
+
+        .nav-content {
+            max-width: 1160px;
+            min-height: 64px;
+            margin: 0 auto;
+            padding: 0 25px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #174d3b;
+            font-size: 21px;
+            font-weight: 800;
+            letter-spacing: -1px;
+        }
+
+        .logo-icon {
+            width: 37px;
+            height: 37px;
+            display: grid;
+            place-items: center;
+            border-radius: 11px;
+            background: #e8f1eb;
+            font-size: 19px;
+        }
+
+        .nav-link {
+            color: #567366;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .nav-link:hover {
+            color: #174d3b;
+        }
+
+        .container {
+            max-width: 1050px;
+            margin: 0 auto;
+            padding: 32px 22px 25px;
+        }
+
+        .page-heading {
+            margin-bottom: 22px;
+        }
+
+        .eyebrow {
+            display: inline-block;
+            margin-bottom: 8px;
+            padding: 5px 11px;
+            border-radius: 30px;
+            background: #e8f1eb;
+            color: #286347;
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: .5px;
+        }
+
+        .page-heading h1 {
+            margin: 0;
+            color: #174d3b;
+            font-size: 29px;
+            font-weight: 800;
+            letter-spacing: -1px;
+        }
+
+        .page-heading p {
+            margin: 7px 0 0;
+            color: #87958c;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        .welcome-card {
+            position: relative;
+            overflow: hidden;
+            padding: 27px 30px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            background: linear-gradient(125deg, #174d3b, #28674d);
+            border-radius: 18px;
+            box-shadow: 0 12px 28px rgba(23, 77, 59, .12);
+        }
+
+        .welcome-card::after {
+            content: "";
+            position: absolute;
+            width: 220px;
+            height: 220px;
+            right: -65px;
+            top: -110px;
+            border: 1px solid rgba(255, 255, 255, .12);
+            border-radius: 50%;
+            box-shadow:
+                    0 0 0 22px rgba(255, 255, 255, .035),
+                    0 0 0 44px rgba(255, 255, 255, .025);
+        }
+
+        .welcome-icon {
+            width: 60px;
+            height: 60px;
+            flex-shrink: 0;
+            display: grid;
+            place-items: center;
+            border-radius: 17px;
+            background: rgba(255, 255, 255, .13);
+            font-size: 29px;
+        }
+
+        .welcome-text {
+            position: relative;
+            z-index: 1;
+        }
+
+        .welcome-text span {
+            display: block;
+            margin-bottom: 5px;
+            color: #c8e0d0;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .welcome-text h2 {
+            margin: 0;
+            color: white;
+            font-size: 22px;
+            font-weight: 800;
+        }
+
+        .welcome-text p {
+            margin: 6px 0 0;
+            color: #d5e5da;
+            font-size: 12px;
+            line-height: 1.5;
+        }
+
+        .section-title {
+            margin: 27px 0 13px;
+            color: #244638;
+            font-size: 16px;
+            font-weight: 800;
+        }
+
+        .admin-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+
+        .admin-card {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 19px;
+            background: white;
+            border: 1px solid #e9eee9;
+            border-radius: 15px;
+            box-shadow: 0 7px 20px rgba(31, 75, 55, .045);
+            transition: all .2s ease;
+        }
+
+        .admin-card:hover {
+            transform: translateY(-3px);
+            border-color: #cbded0;
+            box-shadow: 0 11px 24px rgba(31, 75, 55, .09);
+        }
+
+        .admin-icon {
+            width: 46px;
+            height: 46px;
+            flex-shrink: 0;
+            display: grid;
+            place-items: center;
+            border-radius: 13px;
+            background: #edf5ef;
+            font-size: 22px;
+        }
+
+        .admin-card-content {
+            flex: 1;
+        }
+
+        .admin-card h3 {
+            margin: 0 0 5px;
+            color: #244638;
+            font-size: 14px;
+            font-weight: 800;
+        }
+
+        .admin-card p {
+            margin: 0;
+            color: #89968e;
+            font-size: 11px;
+            line-height: 1.5;
+        }
+
+        .card-arrow {
+            color: #83a58d;
+            font-size: 20px;
+            font-weight: 700;
+        }
+
+        .page-footer {
+            margin-top: 25px;
+            padding-top: 16px;
+            border-top: 1px solid #e7ece7;
+        }
+
+        .page-footer a {
+            color: #718278;
+            font-size: 12px;
+            font-weight: 700;
+            transition: color .2s ease;
+        }
+
+        .page-footer a:hover {
+            color: #174d3b;
+        }
+
+        @media (max-width: 650px) {
+            .nav-content {
+                min-height: 60px;
+                padding: 0 18px;
+            }
+
+            .container {
+                padding: 27px 16px 25px;
+            }
+
+            .page-heading h1 {
+                font-size: 25px;
+            }
+
+            .welcome-card {
+                padding: 23px 19px;
+                align-items: flex-start;
+                flex-direction: column;
+                gap: 13px;
+            }
+
+            .welcome-text h2 {
+                font-size: 19px;
+            }
+
+            .admin-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .admin-card {
+                padding: 17px;
+            }
+        }
+    </style>
 </head>
+
 <body>
 
-<h1>VetCare – Административен панел</h1>
+<header class="navbar">
+    <div class="nav-content">
 
-<h2>Добре дошъл, администраторе!</h2>
+        <a th:href="@{/}" class="logo">
+            <span class="logo-icon">🐾</span>
+            VetCare
+        </a>
 
-<nav>
-    <a th:href="@{/admin/users}">Управление на потребители</a>
-    <br><br>
-    <a th:href="@{/}">Начало</a>
-</nav>
+        <a th:href="@{/}" class="nav-link">
+            Към началната страница
+        </a>
+
+    </div>
+</header>
+
+<main class="container">
+
+    <section class="page-heading">
+        <span class="eyebrow">⚙️ ADMINISTRATION</span>
+        <h1>Административен панел</h1>
+        <p>
+            Управлявайте потребителите и административните настройки
+            на платформата VetCare.
+        </p>
+    </section>
+
+    <section class="welcome-card">
+
+        <div class="welcome-icon">🛡️</div>
+
+        <div class="welcome-text">
+            <span>Администраторски достъп</span>
+            <h2>Добре дошъл, администраторе!</h2>
+            <p>
+                Оттук можете да управлявате потребителите
+                и да следите административната част на платформата.
+            </p>
+        </div>
+
+    </section>
+
+    <h2 class="section-title">Административни функции</h2>
+
+    <section class="admin-grid">
+
+        <a th:href="@{/admin/users}" class="admin-card">
+
+            <div class="admin-icon">👥</div>
+
+            <div class="admin-card-content">
+                <h3>Управление на потребители</h3>
+                <p>
+                    Преглеждайте потребителите и управлявайте
+                    техните роли в системата.
+                </p>
+            </div>
+
+            <span class="card-arrow">→</span>
+
+        </a>
+
+    </section>
+
+    <footer class="page-footer">
+        <a th:href="@{/}">
+            ← Обратно към началото
+        </a>
+    </footer>
+
+</main>
 
 </body>
 </html>

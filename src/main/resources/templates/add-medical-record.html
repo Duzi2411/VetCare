@@ -3,66 +3,408 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Добавяне на медицински запис - VetCare</title>
+
+    <title>Медицински запис | VetCare</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: 'DM Sans', Arial, sans-serif;
+            color: #244638;
+            background:
+                    radial-gradient(ellipse at 10% 10%, rgba(190, 220, 199, .35), transparent 35%),
+                    #f8f9f6;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        .navbar {
+            width: 100%;
+            background: rgba(255, 255, 255, .95);
+            border-bottom: 1px solid #e9eee9;
+            box-shadow: 0 3px 15px rgba(30, 70, 50, .035);
+        }
+
+        .nav-content {
+            max-width: 1160px;
+            min-height: 64px;
+            margin: 0 auto;
+            padding: 0 25px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #174d3b;
+            font-size: 21px;
+            font-weight: 800;
+            letter-spacing: -1px;
+        }
+
+        .logo-icon {
+            width: 38px;
+            height: 38px;
+            display: grid;
+            place-items: center;
+            border-radius: 12px;
+            background: #e8f1eb;
+            font-size: 19px;
+        }
+
+        .nav-link {
+            color: #567366;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .nav-link:hover {
+            color: #174d3b;
+        }
+
+        .container {
+            max-width: 760px;
+            margin: 0 auto;
+            padding: 28px 22px 25px;
+        }
+
+        .page-heading {
+            margin-bottom: 19px;
+        }
+
+        .eyebrow {
+            display: inline-block;
+            margin-bottom: 7px;
+            padding: 5px 11px;
+            border-radius: 30px;
+            background: #e8f1eb;
+            color: #286347;
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: .5px;
+        }
+
+        .page-heading h1 {
+            margin: 0;
+            color: #174d3b;
+            font-size: 28px;
+            font-weight: 800;
+            letter-spacing: -1px;
+        }
+
+        .page-heading p {
+            margin: 6px 0 0;
+            color: #87958c;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        .form-card {
+            position: relative;
+            overflow: hidden;
+            padding: 23px 30px;
+            background: white;
+            border: 1px solid #e9eee9;
+            border-radius: 18px;
+            box-shadow: 0 10px 30px rgba(31, 75, 55, .06);
+        }
+
+        .form-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #174d3b, #83ae91, #d2e4d5);
+        }
+
+        .form-intro {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            margin-bottom: 18px;
+        }
+
+        .form-icon {
+            width: 40px;
+            height: 40px;
+            display: grid;
+            place-items: center;
+            border-radius: 12px;
+            background: #edf5ef;
+            font-size: 20px;
+        }
+
+        .form-intro h2 {
+            margin: 0;
+            color: #244638;
+            font-size: 16px;
+            font-weight: 800;
+        }
+
+        .form-intro p {
+            margin: 3px 0 0;
+            color: #94a097;
+            font-size: 11px;
+        }
+
+        .form-group {
+            margin-bottom: 14px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 6px;
+            color: #355747;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .required {
+            color: #c16a60;
+        }
+
+        input,
+        textarea {
+            width: 100%;
+            padding: 10px 13px;
+            border: 1px solid #e1e9e2;
+            border-radius: 9px;
+            outline: none;
+            background: #fbfcfa;
+            color: #355747;
+            font-family: inherit;
+            font-size: 12px;
+            transition: all .2s ease;
+        }
+
+        input {
+            min-height: 42px;
+        }
+
+        textarea {
+            min-height: 75px;
+            resize: vertical;
+            line-height: 1.5;
+        }
+
+        input:focus,
+        textarea:focus {
+            border-color: #6b9b7c;
+            background: white;
+            box-shadow: 0 0 0 3px rgba(107, 155, 124, .12);
+        }
+
+        .field-error {
+            margin: 5px 0 0;
+            color: #bd6259;
+            font-size: 11px;
+        }
+
+        .global-error {
+            margin-bottom: 13px;
+            padding: 10px 13px;
+            border: 1px solid #f0d4d0;
+            border-radius: 9px;
+            background: #fff5f3;
+            color: #ad5149;
+            font-size: 11px;
+        }
+
+        .submit-button {
+            width: 100%;
+            min-height: 43px;
+            margin-top: 2px;
+            border: none;
+            border-radius: 10px;
+            background: linear-gradient(135deg, #174d3b, #21664c);
+            color: white;
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 5px 13px rgba(23, 77, 59, .13);
+            transition: all .2s ease;
+        }
+
+        .submit-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 17px rgba(23, 77, 59, .19);
+        }
+
+        .form-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-top: 16px;
+            padding-top: 13px;
+            border-top: 1px solid #edf1ed;
+        }
+
+        .form-footer a {
+            color: #718278;
+            font-size: 11px;
+            font-weight: 700;
+            transition: color .2s ease;
+        }
+
+        .form-footer a:hover {
+            color: #174d3b;
+        }
+
+        @media (max-width: 600px) {
+            .nav-content {
+                min-height: 60px;
+                padding: 0 18px;
+            }
+
+            .container {
+                padding: 25px 16px 35px;
+            }
+
+            .page-heading h1 {
+                font-size: 24px;
+            }
+
+            .form-card {
+                padding: 22px 17px;
+            }
+
+            .form-footer {
+                align-items: flex-start;
+                flex-direction: column;
+                gap: 11px;
+            }
+        }
+    </style>
 </head>
+
 <body>
 
-<header>
-    <h1>VetCare</h1>
-    <h2>Добавяне на медицински запис</h2>
+<header class="navbar">
+    <div class="nav-content">
+
+        <a th:href="@{/}" class="logo">
+            <span class="logo-icon">🐾</span>
+            VetCare
+        </a>
+
+        <a th:href="@{/pets}" class="nav-link">
+            Моите любимци
+        </a>
+
+    </div>
 </header>
 
-<main>
+<main class="container">
 
-    <form th:action="@{/medical-records/add}"
-          th:object="${record}"
-          method="post">
+    <section class="page-heading">
+        <span class="eyebrow">🩺 Здравна история</span>
+        <h1>Добавяне на медицински запис</h1>
+        <p>
+            Въведете информация за диагнозата, лечението и датата
+            на посещението, за да запазите здравната история на любимеца.
+        </p>
+    </section>
 
-        <input type="hidden" th:field="*{petId}">
+    <section class="form-card">
 
-        <div>
-            <label for="diagnosis">Диагноза:</label>
-            <textarea id="diagnosis"
-                      th:field="*{diagnosis}"
-                      maxlength="1000"
-                      required></textarea>
-
-            <p th:if="${#fields.hasErrors('diagnosis')}"
-               th:errors="*{diagnosis}"></p>
+        <div class="form-intro">
+            <div class="form-icon">📋</div>
+            <div>
+                <h2>Медицинска информация</h2>
+                <p>Попълнете данните за посещението.</p>
+            </div>
         </div>
 
-        <div>
-            <label for="treatment">Лечение:</label>
-            <textarea id="treatment"
-                      th:field="*{treatment}"
-                      maxlength="1000"></textarea>
+        <form th:action="@{/medical-records/add}"
+              th:object="${record}"
+              method="post">
 
-            <p th:if="${#fields.hasErrors('treatment')}"
-               th:errors="*{treatment}"></p>
+            <input type="hidden" th:field="*{petId}">
+
+            <div class="form-group">
+                <label for="diagnosis">
+                    Диагноза <span class="required">*</span>
+                </label>
+
+                <textarea id="diagnosis"
+                          th:field="*{diagnosis}"
+                          maxlength="1000"
+                          placeholder="Въведете диагнозата..."
+                          required></textarea>
+
+                <p class="field-error"
+                   th:if="${#fields.hasErrors('diagnosis')}"
+                   th:errors="*{diagnosis}"></p>
+            </div>
+
+            <div class="form-group">
+                <label for="treatment">Лечение</label>
+
+                <textarea id="treatment"
+                          th:field="*{treatment}"
+                          maxlength="1000"
+                          placeholder="Опишете назначеното лечение..."></textarea>
+
+                <p class="field-error"
+                   th:if="${#fields.hasErrors('treatment')}"
+                   th:errors="*{treatment}"></p>
+            </div>
+
+            <div class="form-group">
+                <label for="visitDate">
+                    Дата на посещение <span class="required">*</span>
+                </label>
+
+                <input type="date"
+                       id="visitDate"
+                       th:field="*{visitDate}"
+                       required>
+
+                <p class="field-error"
+                   th:if="${#fields.hasErrors('visitDate')}"
+                   th:errors="*{visitDate}"></p>
+            </div>
+
+            <div class="global-error"
+                 th:if="${#fields.hasErrors('*')}"
+                 th:errors="*{*}"></div>
+
+            <button type="submit" class="submit-button">
+                Запази медицинския запис
+            </button>
+
+        </form>
+
+        <div class="form-footer">
+            <a th:href="@{/pets}">
+                ← Моите любимци
+            </a>
+
+            <a th:href="@{/}">
+                Начало
+            </a>
         </div>
 
-        <div>
-            <label for="visitDate">Дата на посещение:</label>
-            <input type="date"
-                   id="visitDate"
-                   th:field="*{visitDate}"
-                   required>
-
-            <p th:if="${#fields.hasErrors('visitDate')}"
-               th:errors="*{visitDate}"></p>
-        </div>
-
-        <div th:if="${#fields.hasErrors('*')}"
-             th:errors="*{*}"></div>
-
-        <button type="submit">Запази медицинския запис</button>
-
-    </form>
-
-    <br>
-    <a th:href="@{/pets}">Моите любимци</a>
-    <br><br>
-    <a th:href="@{/}">Начало</a>
+    </section>
 
 </main>
 

@@ -2,43 +2,298 @@
 <html lang="bg" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
-    <title>Редактиране на услуга</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Редактиране на услуга | VetCare</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: 'DM Sans', sans-serif;
+            background: #f5f7f3;
+            color: #263b32;
+        }
+
+        .navbar {
+            background: #244b3b;
+            padding: 18px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 3px 12px rgba(30, 60, 45, 0.12);
+        }
+
+        .logo {
+            color: #ffffff;
+            font-size: 25px;
+            font-weight: 800;
+            text-decoration: none;
+            letter-spacing: -0.8px;
+        }
+
+        .nav-link {
+            color: #e5eee8;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+            transition: color 0.2s;
+        }
+
+        .nav-link:hover {
+            color: #b8d2bf;
+        }
+
+        .container {
+            max-width: 680px;
+            margin: 55px auto;
+            padding: 0 20px;
+        }
+
+        .form-card {
+            background: #ffffff;
+            padding: 38px;
+            border-radius: 20px;
+            box-shadow: 0 8px 30px rgba(39, 65, 49, 0.07);
+            border: 1px solid #e8eee7;
+        }
+
+        .heading {
+            margin-bottom: 30px;
+        }
+
+        .heading h1 {
+            margin: 0 0 9px;
+            font-size: 29px;
+            font-weight: 800;
+            letter-spacing: -1px;
+            color: #244b3b;
+        }
+
+        .heading p {
+            margin: 0;
+            color: #829087;
+            font-size: 14px;
+        }
+
+        .form-group {
+            margin-bottom: 21px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #40564a;
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        input[type="text"],
+        input[type="number"],
+        textarea {
+            width: 100%;
+            padding: 13px 15px;
+            border: 1px solid #dce5dc;
+            border-radius: 10px;
+            background: #fbfcfa;
+            color: #263b32;
+            font-family: inherit;
+            font-size: 14px;
+            outline: none;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        input:focus,
+        textarea:focus {
+            border-color: #72977d;
+            box-shadow: 0 0 0 3px rgba(114, 151, 125, 0.13);
+        }
+
+        textarea {
+            min-height: 115px;
+            resize: vertical;
+        }
+
+        .error {
+            margin: 6px 0 0;
+            color: #c65353;
+            font-size: 12px;
+        }
+
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 25px 0;
+            padding: 15px;
+            background: #f5f8f4;
+            border-radius: 10px;
+        }
+
+        .checkbox-group label {
+            margin: 0;
+            cursor: pointer;
+        }
+
+        input[type="checkbox"] {
+            width: 17px;
+            height: 17px;
+            accent-color: #416c50;
+            cursor: pointer;
+        }
+
+        .actions {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            margin-top: 30px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 13px 24px;
+            border: none;
+            border-radius: 10px;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 700;
+            text-decoration: none;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-primary {
+            background: #315f47;
+            color: #ffffff;
+        }
+
+        .btn-primary:hover {
+            background: #244b3b;
+            transform: translateY(-1px);
+        }
+
+        .btn-secondary {
+            background: #edf2ec;
+            color: #496451;
+        }
+
+        .btn-secondary:hover {
+            background: #e1e9df;
+        }
+
+        @media (max-width: 600px) {
+            .navbar {
+                padding: 16px 5%;
+            }
+
+            .container {
+                margin: 30px auto;
+            }
+
+            .form-card {
+                padding: 25px 20px;
+            }
+
+            .heading h1 {
+                font-size: 25px;
+            }
+
+            .actions {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+            }
+        }
+    </style>
 </head>
+
 <body>
 
-<h1>Редактиране на ветеринарна услуга</h1>
+<nav class="navbar">
+    <a th:href="@{/}" class="logo">VetCare</a>
+    <a th:href="@{/admin/services}" class="nav-link">← Към услугите</a>
+</nav>
 
-<form th:action="@{/admin/services/edit/{id}(id=${service.id})}"
-      th:object="${service}"
-      method="post">
+<main class="container">
+    <section class="form-card">
 
-    <label>Име:</label>
-    <input type="text" th:field="*{name}" required>
-    <p th:errors="*{name}"></p>
+        <div class="heading">
+            <h1>Редактиране на услуга</h1>
+            <p>Променете информацията за ветеринарната услуга.</p>
+        </div>
 
-    <label>Описание:</label>
-    <textarea th:field="*{description}"></textarea>
-    <p th:errors="*{description}"></p>
+        <form th:action="@{/admin/services/edit/{id}(id=${service.id})}"
+              th:object="${service}"
+              method="post">
 
-    <label>Цена:</label>
-    <input type="number" step="0.01" min="0.01"
-           th:field="*{price}" required>
-    <p th:errors="*{price}"></p>
+            <div class="form-group">
+                <label for="name">Име на услугата</label>
+                <input type="text"
+                       id="name"
+                       th:field="*{name}"
+                       required>
+                <p class="error" th:errors="*{name}"></p>
+            </div>
 
-    <label>Продължителност в минути:</label>
-    <input type="number" min="1"
-           th:field="*{durationMinutes}" required>
-    <p th:errors="*{durationMinutes}"></p>
+            <div class="form-group">
+                <label for="description">Описание</label>
+                <textarea id="description"
+                          th:field="*{description}"></textarea>
+                <p class="error" th:errors="*{description}"></p>
+            </div>
 
-    <label>
-        <input type="checkbox" th:field="*{active}">
-        Активна услуга
-    </label>
+            <div class="form-group">
+                <label for="price">Цена (лв.)</label>
+                <input type="number"
+                       id="price"
+                       step="0.01"
+                       min="0.01"
+                       th:field="*{price}"
+                       required>
+                <p class="error" th:errors="*{price}"></p>
+            </div>
 
-    <button type="submit">Запази промените</button>
-</form>
+            <div class="form-group">
+                <label for="durationMinutes">Продължителност (минути)</label>
+                <input type="number"
+                       id="durationMinutes"
+                       min="1"
+                       th:field="*{durationMinutes}"
+                       required>
+                <p class="error" th:errors="*{durationMinutes}"></p>
+            </div>
 
-<a th:href="@{/admin/services}">Назад</a>
+            <div class="checkbox-group">
+                <input type="checkbox"
+                       id="active"
+                       th:field="*{active}">
+                <label for="active">Активна услуга</label>
+            </div>
+
+            <div class="actions">
+                <button type="submit" class="btn btn-primary">
+                    Запази промените
+                </button>
+
+                <a th:href="@{/admin/services}" class="btn btn-secondary">
+                    Назад
+                </a>
+            </div>
+
+        </form>
+    </section>
+</main>
 
 </body>
 </html>

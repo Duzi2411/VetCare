@@ -3,47 +3,332 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Регистрация - VetCare</title>
+
+    <title>Регистрация | VetCare</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            margin: 0;
+            padding: 30px 16px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'DM Sans', Arial, sans-serif;
+            font-size: 14px;
+            color: #183f32;
+            background:
+                    radial-gradient(ellipse at 12% 12%, rgba(190, 220, 199, .55), transparent 38%),
+                    radial-gradient(ellipse at 90% 85%, rgba(219, 232, 216, .55), transparent 35%),
+                    #f8f9f5;
+        }
+
+        .register-card {
+            position: relative;
+            width: 100%;
+            max-width: 475px;
+            padding: 39px 44px 34px;
+            overflow: hidden;
+            background: rgba(255, 255, 255, .96);
+            border: 1px solid rgba(224, 233, 225, .9);
+            border-radius: 26px;
+            box-shadow:
+                    0 25px 70px rgba(31, 75, 55, .09),
+                    0 3px 12px rgba(31, 75, 55, .03);
+        }
+
+        .register-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, #174d3b, #82b99a, #c6dfca);
+        }
+
+        .register-logo {
+            text-align: center;
+            margin-bottom: 27px;
+        }
+
+        .register-logo-icon {
+            width: 61px;
+            height: 61px;
+            margin: 0 auto 12px;
+            display: grid;
+            place-items: center;
+            border-radius: 19px;
+            background: linear-gradient(145deg, #eaf3ec, #dcece1);
+            font-size: 28px;
+            box-shadow: 0 7px 18px rgba(35, 91, 64, .08);
+        }
+
+        .register-logo h1 {
+            margin: 0;
+            color: #174d3b;
+            font-size: 27px;
+            font-weight: 800;
+            letter-spacing: -1px;
+        }
+
+        .register-logo p {
+            margin: 6px 0 0;
+            color: #89978f;
+            font-size: 13px;
+        }
+
+        .register-heading {
+            text-align: center;
+            margin-bottom: 27px;
+        }
+
+        .register-heading h2 {
+            margin: 0 0 7px;
+            color: #193f32;
+            font-size: 24px;
+            font-weight: 800;
+            letter-spacing: -.6px;
+        }
+
+        .register-heading p {
+            margin: 0;
+            color: #89958e;
+            font-size: 13px;
+        }
+
+        .register-form .form-group {
+            margin-bottom: 17px;
+        }
+
+        .register-form label {
+            display: block;
+            margin-bottom: 8px;
+            color: #355a49;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .register-form input {
+            width: 100%;
+            height: 49px;
+            padding: 0 15px;
+            border: 1px solid #e0e8e1;
+            border-radius: 12px;
+            outline: none;
+            background: #f9fbf9;
+            color: #193f32;
+            font-family: inherit;
+            font-size: 13px;
+            transition: all .2s ease;
+        }
+
+        .register-form input:hover {
+            border-color: #b9d0c0;
+        }
+
+        .register-form input:focus {
+            border-color: #4b9671;
+            background: #ffffff;
+            box-shadow: 0 0 0 4px rgba(75, 150, 113, .11);
+        }
+
+        .register-form input::placeholder {
+            color: #a5b0a9;
+        }
+
+        .register-form button {
+            width: 100%;
+            height: 51px;
+            margin-top: 9px;
+            border: none;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #174d3b, #21664c);
+            color: #ffffff;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 8px 18px rgba(23, 77, 59, .15);
+            transition: all .2s ease;
+        }
+
+        .register-form button:hover {
+            transform: translateY(-2px);
+            background: linear-gradient(135deg, #1d6048, #2c7959);
+            box-shadow: 0 12px 23px rgba(23, 77, 59, .2);
+        }
+
+        .register-error {
+            padding: 12px 15px;
+            margin-bottom: 18px;
+            border-radius: 11px;
+            background: #fff0ef;
+            border: 1px solid #f5d4d1;
+            color: #a83e3e;
+            font-size: 13px;
+            text-align: center;
+        }
+
+        .register-footer {
+            margin-top: 25px;
+            text-align: center;
+            color: #89958e;
+            font-size: 13px;
+        }
+
+        .register-footer a {
+            color: #176044;
+            font-weight: 800;
+            text-decoration: none;
+            transition: color .2s ease;
+        }
+
+        .register-footer a:hover {
+            color: #4b9671;
+        }
+
+        .register-divider {
+            width: 100%;
+            height: 1px;
+            margin: 24px 0 18px;
+            background: #edf0ec;
+        }
+
+        .back-home {
+            display: block;
+            text-align: center;
+            color: #87958c;
+            font-size: 12px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: color .2s ease;
+        }
+
+        .back-home:hover {
+            color: #174d3b;
+        }
+
+        .register-note {
+            margin-top: 21px;
+            text-align: center;
+            color: #a0aaa3;
+            font-size: 11px;
+        }
+
+        @media (max-width: 480px) {
+            .register-card {
+                padding: 32px 23px 28px;
+                border-radius: 21px;
+            }
+
+            .register-heading h2 {
+                font-size: 22px;
+            }
+        }
+    </style>
 </head>
+
 <body>
 
-<h1>VetCare</h1>
-<h2>Създаване на профил</h2>
+<div class="register-card">
 
-<form th:action="@{/register}" method="post">
-
-    <div>
-        <label for="firstName">Име:</label>
-        <input type="text" id="firstName" name="firstName" required maxlength="50">
+    <div class="register-logo">
+        <div class="register-logo-icon">🐾</div>
+        <h1>VetCare</h1>
+        <p>Грижа и любов за вашите любимци</p>
     </div>
 
-    <div>
-        <label for="lastName">Фамилия:</label>
-        <input type="text" id="lastName" name="lastName" required maxlength="50">
+    <div class="register-heading">
+        <h2>Създайте своя профил</h2>
+        <p>Присъединете се към семейството на VetCare.</p>
     </div>
 
-    <div>
-        <label for="email">Имейл:</label>
-        <input type="email" id="email" name="email" required>
+    <div th:if="${error}"
+         class="register-error"
+         th:text="${error}">
     </div>
 
-    <div>
-        <label for="password">Парола:</label>
-        <input type="password" id="password" name="password" required minlength="8">
+    <form class="register-form" th:action="@{/register}" method="post">
+
+        <div class="form-group">
+            <label for="firstName">Име</label>
+            <input
+                    type="text"
+                    id="firstName"
+                    name="firstName"
+                    placeholder="Въведете вашето име"
+                    autocomplete="given-name"
+                    required
+                    maxlength="50">
+        </div>
+
+        <div class="form-group">
+            <label for="lastName">Фамилия</label>
+            <input
+                    type="text"
+                    id="lastName"
+                    name="lastName"
+                    placeholder="Въведете вашата фамилия"
+                    autocomplete="family-name"
+                    required
+                    maxlength="50">
+        </div>
+
+        <div class="form-group">
+            <label for="email">Имейл адрес</label>
+            <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    placeholder="example@email.com"
+                    autocomplete="email"
+                    required>
+        </div>
+
+        <div class="form-group">
+            <label for="password">Парола</label>
+            <input
+                    type="password"
+                    id="password"
+                    name="password"
+                    placeholder="Минимум 8 символа"
+                    autocomplete="new-password"
+                    required
+                    minlength="8">
+        </div>
+
+        <button type="submit">Създай профил →</button>
+
+    </form>
+
+    <div class="register-footer">
+        Вече имате профил?
+        <a th:href="@{/login}">Влезте тук</a>
     </div>
 
-    <button type="submit">Регистрация</button>
+    <div class="register-divider"></div>
 
-</form>
+    <a th:href="@{/}" class="back-home">
+        ← Обратно към началната страница
+    </a>
 
-<p th:if="${error}" th:text="${error}"></p>
+    <div class="register-note">
+        © 2026 VetCare · Грижа за всеки малък приятел
+    </div>
 
-<p>
-    Вече имаш профил?
-    <a th:href="@{/login}">Влез тук</a>
-</p>
-
-<a th:href="@{/}">Начало</a>
+</div>
 
 </body>
 </html>

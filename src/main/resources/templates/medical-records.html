@@ -3,43 +3,396 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Медицинска история - VetCare</title>
+
+    <title>Медицинска история | VetCare</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: 'DM Sans', Arial, sans-serif;
+            color: #244638;
+            background:
+                    radial-gradient(ellipse at 10% 10%, rgba(190, 220, 199, .35), transparent 35%),
+                    #f8f9f6;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        .navbar {
+            width: 100%;
+            background: rgba(255, 255, 255, .95);
+            border-bottom: 1px solid #e9eee9;
+            box-shadow: 0 3px 15px rgba(30, 70, 50, .035);
+        }
+
+        .nav-content {
+            max-width: 1160px;
+            min-height: 64px;
+            margin: 0 auto;
+            padding: 0 25px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #174d3b;
+            font-size: 21px;
+            font-weight: 800;
+            letter-spacing: -1px;
+        }
+
+        .logo-icon {
+            width: 38px;
+            height: 38px;
+            display: grid;
+            place-items: center;
+            border-radius: 12px;
+            background: #e8f1eb;
+            font-size: 19px;
+        }
+
+        .nav-link {
+            color: #567366;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .nav-link:hover {
+            color: #174d3b;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 30px 22px 25px;
+        }
+
+        .page-heading {
+            margin-bottom: 19px;
+        }
+
+        .eyebrow {
+            display: inline-block;
+            margin-bottom: 7px;
+            padding: 5px 11px;
+            border-radius: 30px;
+            background: #e8f1eb;
+            color: #286347;
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: .5px;
+        }
+
+        .page-heading h1 {
+            margin: 0;
+            color: #174d3b;
+            font-size: 29px;
+            font-weight: 800;
+            letter-spacing: -1px;
+        }
+
+        .page-heading p {
+            margin: 6px 0 0;
+            color: #87958c;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        .records-card {
+            overflow: hidden;
+            background: white;
+            border: 1px solid #e9eee9;
+            border-radius: 18px;
+            box-shadow: 0 10px 30px rgba(31, 75, 55, .06);
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            padding: 17px 23px;
+            border-bottom: 1px solid #edf1ed;
+        }
+
+        .card-icon {
+            width: 38px;
+            height: 38px;
+            display: grid;
+            place-items: center;
+            border-radius: 11px;
+            background: #edf5ef;
+            font-size: 19px;
+        }
+
+        .card-header h2 {
+            margin: 0;
+            color: #244638;
+            font-size: 15px;
+            font-weight: 800;
+        }
+
+        .card-header p {
+            margin: 3px 0 0;
+            color: #94a097;
+            font-size: 11px;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+        }
+
+        thead {
+            background: #f7f9f6;
+        }
+
+        th {
+            padding: 11px 18px;
+            color: #72857a;
+            font-size: 10px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: .5px;
+            white-space: nowrap;
+        }
+
+        td {
+            padding: 12px 18px;
+            border-top: 1px solid #edf1ed;
+            color: #52695c;
+            font-size: 12px;
+            line-height: 1.5;
+            vertical-align: middle;
+        }
+
+        tbody tr {
+            transition: background .2s ease;
+        }
+
+        tbody tr:hover {
+            background: #fbfcfa;
+        }
+
+        .diagnosis {
+            color: #244638;
+            font-weight: 700;
+        }
+
+        .treatment {
+            white-space: pre-line;
+        }
+
+        .date-badge {
+            display: inline-block;
+            padding: 5px 9px;
+            border-radius: 8px;
+            background: #edf5ef;
+            color: #39704e;
+            font-size: 11px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .empty-state {
+            padding: 28px 20px;
+            text-align: center;
+        }
+
+        .empty-icon {
+            width: 55px;
+            height: 55px;
+            display: grid;
+            place-items: center;
+            margin: 0 auto 12px;
+            border-radius: 18px;
+            background: #edf5ef;
+            font-size: 26px;
+        }
+
+        .empty-state h3 {
+            margin: 0 0 7px;
+            color: #355747;
+            font-size: 16px;
+            font-weight: 800;
+        }
+
+        .empty-state p {
+            margin: 0;
+            color: #929f96;
+            font-size: 12px;
+            line-height: 1.5;
+        }
+
+        .page-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-top: 16px;
+        }
+
+        .page-footer a {
+            color: #718278;
+            font-size: 12px;
+            font-weight: 700;
+            transition: color .2s ease;
+        }
+
+        .page-footer a:hover {
+            color: #174d3b;
+        }
+
+        @media (max-width: 650px) {
+            .nav-content {
+                min-height: 60px;
+                padding: 0 18px;
+            }
+
+            .container {
+                padding: 25px 16px 35px;
+            }
+
+            .page-heading h1 {
+                font-size: 25px;
+            }
+
+            .card-header {
+                padding: 15px 16px;
+            }
+
+            th,
+            td {
+                padding: 11px 14px;
+            }
+
+            .page-footer {
+                align-items: flex-start;
+                flex-direction: column;
+                gap: 11px;
+            }
+        }
+    </style>
 </head>
+
 <body>
 
-<header>
-    <h1>VetCare</h1>
-    <h2>Медицинска история</h2>
+<header class="navbar">
+    <div class="nav-content">
+
+        <a th:href="@{/}" class="logo">
+            <span class="logo-icon">🐾</span>
+            VetCare
+        </a>
+
+        <a th:href="@{/pets}" class="nav-link">
+            Моите любимци
+        </a>
+
+    </div>
 </header>
 
-<main>
+<main class="container">
 
-    <p th:if="${records == null or records.isEmpty()}">
-        Няма налични медицински записи за този любимец.
-    </p>
+    <section class="page-heading">
+        <span class="eyebrow">🩺 Здравна история</span>
+        <h1>Медицинска история</h1>
+        <p>
+            Тук можете да проследите диагнозите, леченията и посещенията
+            на вашия домашен любимец.
+        </p>
+    </section>
 
-    <table th:if="${records != null and !records.isEmpty()}">
-        <thead>
-        <tr>
-            <th>Диагноза</th>
-            <th>Лечение</th>
-            <th>Дата на посещение</th>
-        </tr>
-        </thead>
+    <section class="records-card">
 
-        <tbody>
-        <tr th:each="record : ${records}">
-            <td th:text="${record.diagnosis}"></td>
-            <td th:text="${record.treatment}"></td>
-            <td th:text="${#temporals.format(record.visitDate, 'dd.MM.yyyy')}"></td>
-        </tr>
-        </tbody>
-    </table>
+        <div class="card-header">
+            <div class="card-icon">📋</div>
+            <div>
+                <h2>Медицински записи</h2>
+                <p>История на ветеринарните посещения</p>
+            </div>
+        </div>
 
-    <br>
-    <a th:href="@{/pets}">Моите любимци</a>
-    <br><br>
-    <a th:href="@{/}">Начало</a>
+        <div class="table-wrapper"
+             th:if="${records != null and !records.isEmpty()}">
+
+            <table>
+                <thead>
+                <tr>
+                    <th>Диагноза</th>
+                    <th>Лечение</th>
+                    <th>Дата на посещение</th>
+                </tr>
+                </thead>
+
+                <tbody>
+                <tr th:each="record : ${records}">
+                    <td>
+                        <span class="diagnosis"
+                              th:text="${record.diagnosis}"></span>
+                    </td>
+
+                    <td>
+                        <span class="treatment"
+                              th:text="${record.treatment != null and !record.treatment.isBlank()
+                              ? record.treatment : 'Няма посочено лечение'}"></span>
+                    </td>
+
+                    <td>
+                        <span class="date-badge"
+                              th:text="${#temporals.format(record.visitDate, 'dd.MM.yyyy')}"></span>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+
+        </div>
+
+        <div class="empty-state"
+             th:if="${records == null or records.isEmpty()}">
+
+            <div class="empty-icon">📄</div>
+
+            <h3>Няма налични медицински записи</h3>
+
+            <p>
+                Все още няма добавена медицинска история
+                за този любимец.
+            </p>
+
+        </div>
+
+    </section>
+
+    <div class="page-footer">
+        <a th:href="@{/pets}">
+            ← Моите любимци
+        </a>
+
+        <a th:href="@{/}">
+            Начало
+        </a>
+    </div>
 
 </main>
 
